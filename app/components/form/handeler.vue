@@ -38,6 +38,10 @@
 	<template v-else-if="component == 'showToken'">
 		<FormTokenShow :props="props" />
 	</template>
+
+	<template v-else-if="component == 'createRedirect'">
+		<FormCreateRedirect :props="props" />
+	</template>
 </template>
 
 <script lang="ts" setup>
