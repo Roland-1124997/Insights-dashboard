@@ -167,6 +167,64 @@ export type Database = {
 				};
 				Relationships: [];
 			};
+			redirect_visits: {
+				Row: {
+					id: string;
+					redirect_id: string;
+					visited_at: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					id?: string;
+					redirect_id: string;
+					visited_at?: string;
+				};
+				Update: {
+					id?: string;
+					redirect_id?: string;
+					visited_at?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: "redirect_visits_redirect_id_fkey";
+						columns: ["redirect_id"];
+						isOneToOne: false;
+						referencedRelation: "redirects";
+						referencedColumns: ["id"];
+					},
+				];
+			};
+			redirects: {
+				Row: {
+					name: string;
+					code: string;
+					created_at: string;
+					destination: string;
+					id: string;
+					is_active: boolean;
+					updated_at: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					name: string;
+					code?: string;
+					created_at?: string;
+					destination: string;
+					id?: string;
+					is_active?: boolean;
+					updated_at?: string;
+				};
+				Update: {
+					name?: string;
+					code?: string;
+					created_at?: string;
+					destination?: string;
+					id?: string;
+					is_active?: boolean;
+					updated_at?: string;
+				};
+				Relationships: [];
+			};
 			subscriptions: {
 				Row: {
 					created_at: string;

@@ -41,6 +41,28 @@ const routes = defineCachedFunction(
 				},
 				related: schared,
 			},
+			"/verwijzingen": {
+				label: "Verwijzingen",
+				iconName: "akar-icons:link-chain",
+				toolbar: {
+					buttons: [
+						createButton({
+							iconName: "akar-icons:plus",
+							description: "Nieuwe verwijing toevoegen",
+							isButton: true,
+							onClick: "create",
+						}),
+						createButton({
+							iconName: "akar-icons:arrow-cycle",
+							description: "verwijzingen synchroniseren",
+							isButton: true,
+							onClick: "refresh",
+						}),
+					],
+					search: createSearch("verwijzingen"),
+					store: "useRedirects",
+				},
+			},
 			"/monitors": {
 				label: "Monitors",
 				iconName: "akar-icons:alarm",
@@ -146,6 +168,7 @@ const routes = defineCachedFunction(
 					store: "useStorage",
 				},
 			},
+
 			"/account": {
 				label: "Account",
 				iconName: "akar-icons:person",

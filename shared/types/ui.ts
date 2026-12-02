@@ -28,7 +28,7 @@ export type Buttons = {
 	description?: string;
 	isSmall?: boolean;
 	isButton?: boolean;
-	onClick?: "triggerFileSelect" | "refresh" | "subscribe" | "unsubscribe" | "revalidate";
+	onClick?: "triggerFileSelect" | "refresh" | "subscribe" | "unsubscribe" | "revalidate" | "create";
 };
 
 export type ToolBar = {

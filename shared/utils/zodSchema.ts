@@ -110,6 +110,11 @@ const topicField = {
 	),
 };
 
+const redirectField = {
+	name: zod.string({ message: defaultMessage }).nonempty({ message: defaultMessage }),
+	destination: zod.httpUrl({ message: "Moet een valide link zijn" }).nonempty({ message: defaultMessage }),
+};
+
 export const schema = {
 	login: {
 		state: {
@@ -217,6 +222,14 @@ export const schema = {
 			topics: [],
 		},
 		rules: zod.object(topicField),
+	},
+
+	redirects: {
+		state: {
+			name: "",
+			destination: "",
+		},
+		rules: zod.object(redirectField),
 	},
 };
 
