@@ -28,23 +28,10 @@ export const useStorage = defineStore("useStorage", () => {
 	const loading = ref<boolean>(true);
 
 	const updateFilesInList = (data: { article_name: string; id: string; published: boolean }) => {
-		if (!files.value) return;
+		const articleFiles = files.value[data.article_name];
+		if (!articleFiles) return;
 
-		const index = files.value[data.article_name]?.findIndex((file: any) => file.id === data.id);
-
-		if (index === -1 || !files.value[data.article_name]) return;
-
-		const oldFile = files.value[data.article_name]![index as number];
-
-		if (!oldFile) return;
-
-		const updatedFile = {
-			...oldFile,
-			id: oldFile.id,
-			published: data.published,
-		} as FileData;
-
-		files.value[data.article_name]![index as number] = updatedFile;
+		files.value[data.article_name] = articleFiles.map((file) => (file.id === data.id ? { ...file, published: data.published } : file));
 	};
 
 	const refresh = async (params?: { filter?: string; page?: number; search?: string }) => {
