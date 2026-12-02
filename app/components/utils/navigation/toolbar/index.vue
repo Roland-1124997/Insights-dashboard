@@ -88,7 +88,7 @@
 		related: { type: Array as PropType<string[] | null>, default: null },
 	});
 
-	const store = computed(() => useRouterStore(toolbar.store) as StoreType);
+	const store = computed(() => useRouterStore(toolbar.store) as StoreType & { create?: () => void });
 	const fallbackFilter = computed(() => route.query.filter || toolbar?.fallbackFilter || null) as Ref<string | null>;
 
 	const { activeType, loading, filter, setFilter } = useFilter(
@@ -120,6 +120,7 @@
 	const { subscribe, unsubscribe, active } = await usePush();
 
 	const isRefreshButton = (btn: Buttons) => btn.onClick === "refresh";
+	const isCreateButton = (btn: Buttons) => btn.onClick === "create";
 	const isFileSelectButton = (btn: Buttons) => btn.onClick === "triggerFileSelect";
 	const isSubscribeButton = (btn: Buttons) => btn.onClick === "subscribe";
 	const isUnsubscribeButton = (btn: Buttons) => btn.onClick === "unsubscribe";
@@ -137,6 +138,7 @@
 	const checkClickAction = (btn: Buttons) => {
 		if (isFileSelectButton(btn)) triggerFileSelect();
 		else if (isRefreshButton(btn)) store.value.refresh?.(undefined, false, true, true);
+		else if (isCreateButton(btn)) store.value.create?.();
 		else if (isRevalidateButton(btn)) store.value.revalidate?.();
 		else if (isSubscribeButton(btn) || isUnsubscribeButton(btn)) {
 			if (active.value) unsubscribe();

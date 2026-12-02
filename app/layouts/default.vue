@@ -26,6 +26,7 @@
 	const articles = useArticles();
 	const storageStore = useStorage();
 	const notifications = useNotifications();
+	const redirects = useRedirects();
 
 	const route = useRoute();
 
@@ -49,6 +50,7 @@
 		articles.initialPayload();
 		storageStore.initialPayload();
 		notifications.initialPayload();
+		redirects.initialPayload();
 	}
 
 	const { syncSubscription } = await usePush();
@@ -75,6 +77,7 @@
 		if (monitor.error) monitor.refresh();
 		if (storageStore.error) storageStore.refresh();
 		if (notifications.error) notifications.refresh();
+		if (redirects.error) redirects.refresh();
 
 		document.addEventListener("visibilitychange", handleVisibilityChange);
 	});
