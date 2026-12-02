@@ -14,7 +14,7 @@ export default defineNuxtConfig({
 	},
 
 	extends: ["github:Roland-1124997/insights-logging#release"],
-	modules: ["@nuxt/icon", "@nuxtjs/tailwindcss", "@vueuse/nuxt", "@nuxt/image", "@nuxtjs/supabase", "@pinia/nuxt", "@vite-pwa/nuxt", "nuxt-charts", "@regle/nuxt", "@nuxt/fonts"],
+	modules: ["@nuxt/icon", "@nuxtjs/tailwindcss", "@vueuse/nuxt", "@nuxt/image", "@nuxtjs/supabase", "@pinia/nuxt", "@vite-pwa/nuxt", "nuxt-charts", "@regle/nuxt", "@nuxt/fonts", "nuxt-qrcode"],
 	nitro: {
 		scheduledTasks: {
 			"*/10 * * * *": ["analytics", "endpoints"],
@@ -26,9 +26,6 @@ export default defineNuxtConfig({
 		experimental: {
 			tasks: true,
 		},
-		// externals: {
-		// 	inline: [/[\\/]node_modules[\\/]nuxt[\\/]dist[\\/]/],
-		// },
 	},
 
 	postcss: {
